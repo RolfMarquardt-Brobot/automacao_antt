@@ -48,4 +48,4 @@ ENDSSH
 
 echo ""
 echo "✅ Deploy concluído!"
-echo "📡 Backend disponível em: http://$SERVER_IP:3001"
+echo "📡 Backend disponível em: http://$SERVER_IP:3002"
