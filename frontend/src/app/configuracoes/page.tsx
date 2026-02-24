@@ -16,6 +16,7 @@ import {
     faCircleXmark,
     faFloppyDisk,
 } from "@fortawesome/free-solid-svg-icons";
+import { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 
 export default function ConfiguracoesPage() {
     const [config, setConfig] = useState<Config | null>(null);
@@ -28,7 +29,6 @@ export default function ConfiguracoesPage() {
     const [testEmailAddr, setTestEmailAddr] = useState("");
     const [message, setMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
 
-    // Editable config state
     const [editInterval, setEditInterval] = useState("15");
     const [editSmtp, setEditSmtp] = useState({
         smtp_host: "",
@@ -154,7 +154,7 @@ export default function ConfiguracoesPage() {
     if (loading) {
         return (
             <div className="flex items-center justify-center h-full">
-                <div className="w-12 h-12 border-4 border-blue-500/30 border-t-blue-500 rounded-full animate-spin"></div>
+                <div className="w-12 h-12 border-4 border-blue-200 dark:border-blue-500/30 border-t-blue-500 rounded-full animate-spin"></div>
             </div>
         );
     }
@@ -162,33 +162,31 @@ export default function ConfiguracoesPage() {
     return (
         <div className="p-8 max-w-4xl mx-auto">
             <div className="mb-8">
-                <h1 className="text-2xl font-bold text-white">Configurações</h1>
-                <p className="text-gray-500 text-sm mt-1">Gerencie o monitoramento, SMTP e e-mails</p>
+                <h1 className="text-2xl font-bold text-slate-800 dark:text-white">Configurações</h1>
+                <p className="text-slate-400 dark:text-gray-500 text-sm mt-1">Gerencie o monitoramento, SMTP e e-mails</p>
             </div>
 
-            {/* Toast */}
             {message && (
                 <div className={`mb-6 p-4 rounded-xl text-sm animate-slide-up border flex items-center gap-2 ${message.type === "success"
-                        ? "bg-green-500/10 border-green-500/20 text-green-400"
-                        : "bg-red-500/10 border-red-500/20 text-red-400"
+                        ? "bg-green-50 dark:bg-green-500/10 border-green-200 dark:border-green-500/20 text-green-600 dark:text-green-400"
+                        : "bg-red-50 dark:bg-red-500/10 border-red-200 dark:border-red-500/20 text-red-600 dark:text-red-400"
                     }`}>
                     <FontAwesomeIcon icon={message.type === "success" ? faCircleCheck : faCircleXmark} className="w-4 h-4" />
                     {message.text}
                 </div>
             )}
 
-            {/* Interval */}
             <Section title="Intervalo de Checagem" icon={faClock}>
                 <div className="flex items-end gap-4">
                     <div className="flex-1">
-                        <label className="text-xs text-gray-500 mb-2 block">Minutos entre cada checagem</label>
+                        <label className="text-xs text-slate-500 dark:text-gray-500 mb-2 block">Minutos entre cada checagem</label>
                         <input
                             type="number"
                             min="1"
                             max="1440"
                             value={editInterval}
                             onChange={(e) => setEditInterval(e.target.value)}
-                            className="w-full px-4 py-3 bg-gray-800/50 border border-gray-700 rounded-xl text-white text-sm focus:outline-none focus:border-blue-500/50 transition-all"
+                            className="w-full px-4 py-3 bg-slate-50 dark:bg-gray-800/50 border border-slate-200 dark:border-gray-700 rounded-xl text-slate-800 dark:text-white text-sm focus:outline-none focus:border-blue-400 dark:focus:border-blue-500/50 transition-all"
                         />
                     </div>
                     <button
@@ -206,8 +204,8 @@ export default function ConfiguracoesPage() {
                             key={min}
                             onClick={() => setEditInterval(String(min))}
                             className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-all ${editInterval === String(min)
-                                    ? "bg-blue-500/10 border-blue-500/20 text-blue-400"
-                                    : "bg-gray-800/30 border-gray-700/50 text-gray-500 hover:text-gray-300"
+                                    ? "bg-blue-50 dark:bg-blue-500/10 border-blue-200 dark:border-blue-500/20 text-blue-600 dark:text-blue-400"
+                                    : "bg-slate-50 dark:bg-gray-800/30 border-slate-200 dark:border-gray-700/50 text-slate-500 dark:text-gray-500 hover:text-slate-700 dark:hover:text-gray-300"
                                 }`}
                         >
                             {min} min
@@ -216,7 +214,6 @@ export default function ConfiguracoesPage() {
                 </div>
             </Section>
 
-            {/* SMTP */}
             <Section title="Configurações SMTP" icon={faEnvelopeOpenText}>
                 <div className="grid grid-cols-2 gap-4">
                     <InputField label="Host SMTP" value={editSmtp.smtp_host} onChange={(v) => setEditSmtp({ ...editSmtp, smtp_host: v })} placeholder="smtp.gmail.com" />
@@ -242,12 +239,12 @@ export default function ConfiguracoesPage() {
                         value={testEmailAddr}
                         onChange={(e) => setTestEmailAddr(e.target.value)}
                         placeholder="E-mail para teste"
-                        className="px-4 py-2.5 bg-gray-800/50 border border-gray-700 rounded-xl text-white text-sm focus:outline-none focus:border-blue-500/50 transition-all w-64"
+                        className="px-4 py-2.5 bg-slate-50 dark:bg-gray-800/50 border border-slate-200 dark:border-gray-700 rounded-xl text-slate-800 dark:text-white text-sm focus:outline-none focus:border-blue-400 dark:focus:border-blue-500/50 transition-all w-64"
                     />
                     <button
                         onClick={handleTestEmail}
                         disabled={testingEmail || !testEmailAddr}
-                        className="px-5 py-2.5 bg-gray-800 hover:bg-gray-700 text-white rounded-xl text-sm font-medium transition-all disabled:opacity-50 border border-gray-700 flex items-center gap-2"
+                        className="px-5 py-2.5 bg-slate-100 dark:bg-gray-800 hover:bg-slate-200 dark:hover:bg-gray-700 text-slate-700 dark:text-white rounded-xl text-sm font-medium transition-all disabled:opacity-50 border border-slate-200 dark:border-gray-700 flex items-center gap-2"
                     >
                         <FontAwesomeIcon icon={faPaperPlane} className="w-3.5 h-3.5" />
                         {testingEmail ? "Enviando..." : "Enviar Teste"}
@@ -255,7 +252,6 @@ export default function ConfiguracoesPage() {
                 </div>
             </Section>
 
-            {/* Emails */}
             <Section title="E-mails Inscritos" icon={faUsers}>
                 <form onSubmit={handleAddEmail} className="flex gap-3 mb-5">
                     <input
@@ -263,7 +259,7 @@ export default function ConfiguracoesPage() {
                         value={newNome}
                         onChange={(e) => setNewNome(e.target.value)}
                         placeholder="Nome (opcional)"
-                        className="px-4 py-3 bg-gray-800/50 border border-gray-700 rounded-xl text-white text-sm focus:outline-none focus:border-blue-500/50 transition-all w-48"
+                        className="px-4 py-3 bg-slate-50 dark:bg-gray-800/50 border border-slate-200 dark:border-gray-700 rounded-xl text-slate-800 dark:text-white text-sm focus:outline-none focus:border-blue-400 dark:focus:border-blue-500/50 transition-all w-48"
                     />
                     <input
                         type="email"
@@ -271,7 +267,7 @@ export default function ConfiguracoesPage() {
                         onChange={(e) => setNewEmail(e.target.value)}
                         placeholder="email@exemplo.com"
                         required
-                        className="flex-1 px-4 py-3 bg-gray-800/50 border border-gray-700 rounded-xl text-white text-sm focus:outline-none focus:border-blue-500/50 transition-all"
+                        className="flex-1 px-4 py-3 bg-slate-50 dark:bg-gray-800/50 border border-slate-200 dark:border-gray-700 rounded-xl text-slate-800 dark:text-white text-sm focus:outline-none focus:border-blue-400 dark:focus:border-blue-500/50 transition-all"
                     />
                     <button
                         type="submit"
@@ -283,7 +279,7 @@ export default function ConfiguracoesPage() {
                 </form>
 
                 {emails.length === 0 ? (
-                    <div className="text-center py-8 text-gray-500 text-sm">
+                    <div className="text-center py-8 text-slate-400 dark:text-gray-500 text-sm">
                         Nenhum e-mail inscrito. Adicione e-mails acima para receber alertas.
                     </div>
                 ) : (
@@ -292,28 +288,28 @@ export default function ConfiguracoesPage() {
                             <div
                                 key={email.id}
                                 className={`flex items-center justify-between p-4 rounded-xl border transition-all ${email.ativo
-                                        ? "bg-gray-800/20 border-gray-800"
-                                        : "bg-gray-900/20 border-gray-800/50 opacity-50"
+                                        ? "bg-slate-50 dark:bg-gray-800/20 border-slate-200 dark:border-gray-800"
+                                        : "bg-slate-50/50 dark:bg-gray-900/20 border-slate-100 dark:border-gray-800/50 opacity-50"
                                     }`}
                             >
                                 <div className="flex items-center gap-3">
                                     <button
                                         onClick={() => handleToggleEmail(email.id)}
                                         className={`w-8 h-8 rounded-lg flex items-center justify-center text-sm transition-all ${email.ativo
-                                                ? "bg-green-500/10 text-green-400 border border-green-500/20"
-                                                : "bg-gray-800 text-gray-500 border border-gray-700"
+                                                ? "bg-green-50 dark:bg-green-500/10 text-green-600 dark:text-green-400 border border-green-200 dark:border-green-500/20"
+                                                : "bg-slate-100 dark:bg-gray-800 text-slate-400 dark:text-gray-500 border border-slate-200 dark:border-gray-700"
                                             }`}
                                     >
                                         <FontAwesomeIcon icon={email.ativo ? faCheck : faMinus} className="w-3 h-3" />
                                     </button>
                                     <div>
-                                        <p className="text-sm text-white">{email.email}</p>
-                                        {email.nome && <p className="text-xs text-gray-500">{email.nome}</p>}
+                                        <p className="text-sm text-slate-800 dark:text-white">{email.email}</p>
+                                        {email.nome && <p className="text-xs text-slate-400 dark:text-gray-500">{email.nome}</p>}
                                     </div>
                                 </div>
                                 <button
                                     onClick={() => handleRemoveEmail(email.id)}
-                                    className="px-3 py-1.5 text-xs text-red-400 hover:bg-red-500/10 rounded-lg transition-all border border-transparent hover:border-red-500/20 flex items-center gap-1.5"
+                                    className="px-3 py-1.5 text-xs text-red-500 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10 rounded-lg transition-all border border-transparent hover:border-red-200 dark:hover:border-red-500/20 flex items-center gap-1.5"
                                 >
                                     <FontAwesomeIcon icon={faTrash} className="w-3 h-3" />
                                     Remover
@@ -327,11 +323,11 @@ export default function ConfiguracoesPage() {
     );
 }
 
-function Section({ title, icon, children }: { title: string; icon: import("@fortawesome/fontawesome-svg-core").IconDefinition; children: React.ReactNode }) {
+function Section({ title, icon, children }: { title: string; icon: IconDefinition; children: React.ReactNode }) {
     return (
-        <div className="mb-8 bg-gray-900/30 border border-gray-800 rounded-2xl p-6">
-            <h2 className="text-lg font-semibold text-white mb-5 flex items-center gap-2.5">
-                <FontAwesomeIcon icon={icon} className="w-4 h-4 text-blue-400" />
+        <div className="mb-8 bg-white dark:bg-gray-900/30 border border-slate-200 dark:border-gray-800 rounded-2xl p-6 shadow-sm dark:shadow-none">
+            <h2 className="text-lg font-semibold text-slate-800 dark:text-white mb-5 flex items-center gap-2.5">
+                <FontAwesomeIcon icon={icon} className="w-4 h-4 text-blue-500 dark:text-blue-400" />
                 {title}
             </h2>
             {children}
@@ -354,13 +350,13 @@ function InputField({
 }) {
     return (
         <div>
-            <label className="text-xs text-gray-500 mb-2 block">{label}</label>
+            <label className="text-xs text-slate-500 dark:text-gray-500 mb-2 block">{label}</label>
             <input
                 type={type}
                 value={value}
                 onChange={(e) => onChange(e.target.value)}
                 placeholder={placeholder}
-                className="w-full px-4 py-3 bg-gray-800/50 border border-gray-700 rounded-xl text-white text-sm focus:outline-none focus:border-blue-500/50 transition-all"
+                className="w-full px-4 py-3 bg-slate-50 dark:bg-gray-800/50 border border-slate-200 dark:border-gray-700 rounded-xl text-slate-800 dark:text-white text-sm focus:outline-none focus:border-blue-400 dark:focus:border-blue-500/50 transition-all"
             />
         </div>
     );
