@@ -102,4 +102,39 @@ export const api = {
     // Test email
     sendTestEmail: (email: string) =>
         apiFetch<{ success: boolean; message: string }>('/api/test-email', { method: 'POST', body: JSON.stringify({ email }) }),
+
+    // ===================== SNE =====================
+    getAdesoesSne: () => apiFetch<AdesaoSne[]>('/api/sne/adesoes'),
+    getHistoricoSne: (limit = 100, offset = 0) =>
+        apiFetch<{ data: HistoricoItemSne[]; total: number }>(`/api/sne/historico?limit=${limit}&offset=${offset}`),
+    checkNowSne: () => apiFetch<{ success: boolean; total: number; mudancas: number }>('/api/sne/check-now', { method: 'POST' }),
+    getStatusSne: () => apiFetch<SystemStatusSne>('/api/sne/status'),
 };
+
+// ===================== SNE Types =====================
+
+export interface AdesaoSne {
+    codigo: string;
+    descricao: string;
+    uf: string | null;
+    grupo: string;
+    status_adesao: string;
+    data_adesao: string;
+    updated_at: string;
+}
+
+export interface HistoricoItemSne {
+    id: number;
+    codigo: string;
+    descricao_orgao: string;
+    campo_alterado: string;
+    valor_anterior: string | null;
+    valor_novo: string | null;
+    created_at: string;
+}
+
+export interface SystemStatusSne {
+    last_check: CheckLog | null;
+    total_adesoes: number;
+    recent_logs: CheckLog[];
+}

@@ -3,12 +3,14 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faChartBar, faClockRotateLeft, faGear, faBuilding, faSun, faMoon } from "@fortawesome/free-solid-svg-icons";
+import { faChartBar, faClockRotateLeft, faGear, faBuilding, faSun, faMoon, faNetworkWired, faChartPie, faCarSide } from "@fortawesome/free-solid-svg-icons";
 import { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 import { useTheme } from "./ThemeProvider";
 
 const navItems: { href: string; label: string; icon: IconDefinition }[] = [
-    { href: "/", label: "Dashboard", icon: faChartBar },
+    { href: "/", label: "Dashboard", icon: faChartPie },
+    { href: "/monitoramento-indicacao", label: "Monitoramento Indicação", icon: faCarSide },
+    { href: "/monitoramento-sne", label: "Monitoramento SNE", icon: faNetworkWired },
     { href: "/historico", label: "Histórico", icon: faClockRotateLeft },
     { href: "/configuracoes", label: "Configurações", icon: faGear },
 ];
